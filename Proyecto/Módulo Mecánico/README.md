@@ -1,12 +1,11 @@
 # Módulo Mecánico
 
-Documentación del diseño físico y CAD del dispositivo VIDTAL.
+Diseño físico y documentación CAD de VIDTAL.
 
-## Estructura por versión
+## Versiones
+- [V1.0](V1.0/README.md): material mecánico documentado y archivos de diseño existentes.
+- [V2.0](V2.0/README.md): espacio para la siguiente iteración de diseño.
+- [V3.0](V3.0/README.md): espacio reservado para una iteración posterior.
+- [VFINAL](VFINAL/README.md): reservar hasta completar la validación.
 
-- `V1.0/`: concepto y diseño inicial.
-- `V2.0/`: evolución del diseño y ajustes.
-- `V3.0/`: iteración posterior.
-- `VFINAL/`: diseño validado para entrega.
-
-Cada versión debe separar bocetos, archivos CAD, planos, piezas y documentación complementaria. Los planos sujetos a revisión dimensional deben conservar esa indicación hasta su validación física.
+Los archivos existentes se conservaron y se agruparon en V1.0. Los planos que indican revisión dimensional deben validarse antes de fabricación.
