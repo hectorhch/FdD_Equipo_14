@@ -1,12 +1,11 @@
 # Módulo Software
 
-Documentación y código del sistema de adquisición, procesamiento, detección y notificación de VIDTAL.
+Arquitectura, código fuente, interfaz y pruebas del sistema VIDTAL.
 
-## Estructura por versión
+## Versiones
+- [V1.0](V1.0/README.md): documentación y avances que se confirmen como propios de VIDTAL.
+- [V2.0](V2.0/README.md): arquitectura revisada e interfaz.
+- [V3.0](V3.0/README.md): implementación y pruebas posteriores.
+- [VFINAL](VFINAL/README.md): versión validada para entrega.
 
-- `V1.0/`: arquitectura y avances iniciales documentados.
-- `V2.0/`: arquitectura revisada, interfaz y mejoras.
-- `V3.0/`: implementación y pruebas posteriores.
-- `VFINAL/`: versión validada para entrega.
-
-Separar arquitectura, código fuente, interfaz, modelos/datasets, pruebas y documentación. Antes de considerar un programa como parte de VIDTAL, verificar que implemente funciones del detector de *Spodoptera frugiperda*.
+**Nota:** el archivo `main_Weather_Station.ino` se conservó en `Material por verificar` porque su encabezado identifica un proyecto de estación meteorológica, no el detector VIDTAL.
