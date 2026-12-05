@@ -1,0 +1,115 @@
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VidTal · Monitor de detecciones</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6f5;color:#143733;font:16px "Segoe UI",sans-serif}
+header{background:#103e39;color:white}
+main,header div{max-width:1110px;margin:auto;padding:0 24px}
+header div,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header div{height:74px}strong{font-size:26px;letter-spacing:-1px}
+strong span{color:#8de4ba}main{padding-bottom:50px}
+h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1.3px;margin:34px 0 6px}
+p,small{color:#526e6a}p{margin:6px 0 20px}
+#status{font-weight:600;font-size:14px}#status.live{color:#96f3bd}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+article,section{background:white;border:1px solid #d6e3df;border-radius:15px;padding:22px}
+article b{display:block;font-size:34px;margin-top:8px;font-variant-numeric:tabular-nums}
+#pending{color:#ad501e}section{margin-top:20px}
+h2{font-size:20px;margin:0 0 10px}
+a{color:#006b5a;font-weight:600}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}
+td,th{padding:14px 12px;border-bottom:1px solid #e4ece9}
+th{font-size:13px;color:#526e6a;background:#f5f9f7}
+td:last-child{color:#80501e}
+#chart{display:grid;gap:10px;margin-top:18px}
+.bar{display:grid;grid-template-columns:75px 1fr 95px;align-items:center;font-size:14px}
+.track{background:#eef4f1;border-radius:4px;height:16px;overflow:hidden}
+.fill{background:#148778;height:100%}
+.bar span:last-child{text-align:right}
+#error{color:#a33018;font-weight:600}
+</style>
+</head><body><header><div><strong>Vid<span>Tal</span></strong><span id="status" role="status" class="">○  Raspberry desconectada</span></div></header>
+<main>
+<h1>Monitor de detecciones</h1>
+<p id="detail">VIDTAL-NODO-01 · Último latido 3/12/2026, 12:52:22</p>
+<p id="error" role="alert" hidden=""></p>
+<div class="metrics">
+<article>Detecciones totales<b id="total">77</b></article>
+<article>Sin atender<b id="pending">77</b></article>
+<article>Última frecuencia<b id="frequency">7.2 Hz</b></article>
+</div>
+<section><h2>Frecuencia de cortes ópticos</h2>
+<small>Últimas seis alertas por orden de recepción, de la más reciente a la más antigua.</small>
+<div id="chart"><div class="bar" title="3/12/2026, 12:49:00"><span>GPIO12</span><div class="track"><div class="fill" style="width: 0.20268%;"></div></div><span>7.2 Hz</span></div><div class="bar" title="3/12/2026, 12:48:43"><span>GPIO12</span><div class="track"><div class="fill" style="width: 100%;"></div></div><span>3,552.4 Hz</span></div><div class="bar" title="3/12/2026, 12:48:38"><span>GPIO12</span><div class="track"><div class="fill" style="width: 0.183819%;"></div></div><span>6.53 Hz</span></div><div class="bar" title="3/12/2026, 12:48:20"><span>GPIO12</span><div class="track"><div class="fill" style="width: 0.368483%;"></div></div><span>13.09 Hz</span></div><div class="bar" title="3/12/2026, 12:48:17"><span>GPIO12</span><div class="track"><div class="fill" style="width: 0.0743159%;"></div></div><span>2.64 Hz</span></div><div class="bar" title="3/12/2026, 12:48:15"><span>GPIO12</span><div class="track"><div class="fill" style="width: 7.63287%;"></div></div><span>271.15 Hz</span></div></div></section>
+<section><div class="row"><h2>Historial de alertas</h2>
+<a href="http://127.0.0.1:5000/api/export/csv">Descargar CSV</a></div>
+<p>Hora de recepción en Lima · Actualización cada 2 segundos</p>
+<div class="scroll"><table><thead><tr><th>Recibida</th><th>Canal</th><th>Cortes</th><th>Duración</th><th>Frecuencia</th><th>Estado</th></tr></thead><tbody id="history"><tr title="GPIO12-968f8e7b-2c2f-4972-9adf-773d827ff309"><td>3/12/2026, 12:49:00</td><td>GPIO12</td><td>3</td><td>284.32 ms</td><td>7.2 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-384dbe46-753c-4669-8560-1bcea9f219e3"><td>3/12/2026, 12:48:43</td><td>GPIO12</td><td>3</td><td>3.89 ms</td><td>3,552.4 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-067875fd-f928-423f-a861-866f1ef5829c"><td>3/12/2026, 12:48:38</td><td>GPIO12</td><td>3</td><td>322.35 ms</td><td>6.53 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-f7117353-e0ea-4874-8c27-43e72b6c56ec"><td>3/12/2026, 12:48:20</td><td>GPIO12</td><td>3</td><td>153.43 ms</td><td>13.09 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-0c2f5ff0-ba5a-4bfa-91c4-7e2b27d2bd69"><td>3/12/2026, 12:48:17</td><td>GPIO12</td><td>3</td><td>881.66 ms</td><td>2.64 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-75bb6fc7-1362-4ae0-a323-4c20da890bb2"><td>3/12/2026, 12:48:15</td><td>GPIO12</td><td>3</td><td>19.01 ms</td><td>271.15 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-022c067d-befd-4b75-8dc9-b9f9d47ab996"><td>3/12/2026, 12:48:14</td><td>GPIO12</td><td>3</td><td>131.71 ms</td><td>15.33 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-25db9249-fd61-40c7-b8a4-ce07483407d4"><td>3/12/2026, 12:48:09</td><td>GPIO12</td><td>3</td><td>549.52 ms</td><td>3.64 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-7b00f02f-4fcf-4b83-9c06-13e283ae95b3"><td>3/12/2026, 12:48:04</td><td>GPIO12</td><td>3</td><td>2.9 ms</td><td>3,610.11 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-f45591d9-dc27-4fd1-bef7-2aa37cbf4160"><td>3/12/2026, 12:48:00</td><td>GPIO12</td><td>3</td><td>3.86 ms</td><td>522.33 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-0fbb4b0c-8dcf-41f0-a38c-ee09fb4c2f86"><td>3/12/2026, 12:48:00</td><td>GPIO12</td><td>3</td><td>553.14 ms</td><td>4.63 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-43d6f628-26f1-40eb-a2dd-242c5674f8fe"><td>3/12/2026, 12:47:54</td><td>GPIO12</td><td>3</td><td>55.13 ms</td><td>161.49 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-5800dd5b-7c40-4a9d-ab60-e184ffc4ebd3"><td>3/12/2026, 12:47:46</td><td>GPIO12</td><td>3</td><td>636.18 ms</td><td>7.06 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-da820648-f42c-4b89-b830-58f1d5e0ae89"><td>3/12/2026, 12:47:43</td><td>GPIO12</td><td>3</td><td>17.82 ms</td><td>1,400.56 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-89262c9b-2a62-4d4e-b08f-47644caf6059"><td>3/12/2026, 12:47:39</td><td>GPIO12</td><td>3</td><td>427.87 ms</td><td>4.68 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-0f990443-f9ea-468c-a643-a2349ff8b294"><td>3/12/2026, 12:47:37</td><td>GPIO12</td><td>3</td><td>7.39 ms</td><td>271.67 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-74199e2c-1f34-42fa-9e56-08331fe53336"><td>3/12/2026, 12:47:34</td><td>GPIO12</td><td>3</td><td>13.82 ms</td><td>1,108.03 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-78501e32-1b63-48f8-8848-6de14a6549d2"><td>3/12/2026, 12:47:33</td><td>GPIO12</td><td>3</td><td>262.42 ms</td><td>7.62 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-0315de15-09e2-4d71-aeaa-839523e3e81f"><td>3/12/2026, 12:47:06</td><td>GPIO12</td><td>3</td><td>0.72 ms</td><td>3,629.76 Hz</td><td>Pendiente</td></tr><tr title="GPIO17-e30fcd92-29c6-43cf-8a21-6e59ac0ab41c"><td>3/12/2026, 12:44:39</td><td>GPIO17</td><td>3</td><td>28.51 ms</td><td>82.38 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-ee52f12d-41ec-442f-a4e8-be0a67c2587e"><td>3/12/2026, 12:44:32</td><td>GPIO12</td><td>3</td><td>146.46 ms</td><td>19.3 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-030589e5-4e97-4e1f-b2a6-7e03ed6a98ad"><td>3/12/2026, 12:44:24</td><td>GPIO12</td><td>3</td><td>138.04 ms</td><td>115.94 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-02058a52-c7eb-4d77-86f0-3478305dcd44"><td>3/12/2026, 12:33:46</td><td>GPIO12</td><td>3</td><td>27.06 ms</td><td>75 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-f510665a-f9ae-4ba7-9496-fab94c6b00c9"><td>3/12/2026, 12:27:33</td><td>GPIO12</td><td>3</td><td>10.56 ms</td><td>231.99 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-9abb0442-7a61-4a02-9ebb-aaed91f17de0"><td>3/12/2026, 12:22:18</td><td>GPIO12</td><td>3</td><td>61.35 ms</td><td>33.33 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-6a788c8d-bcf4-495f-8926-d12d0043a8aa"><td>3/12/2026, 12:22:04</td><td>GPIO12</td><td>3</td><td>182.17 ms</td><td>11.2 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-42a131ff-d72c-4498-9186-56a2acf8d79e"><td>3/12/2026, 12:18:57</td><td>GPIO12</td><td>3</td><td>10.63 ms</td><td>202.16 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-11a42b68-2c4b-42be-a238-f606835ee6ac"><td>3/12/2026, 12:18:54</td><td>GPIO12</td><td>3</td><td>12.13 ms</td><td>167.41 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-6d3ab7de-9aeb-41d9-9c12-f085e1cd309e"><td>3/12/2026, 12:18:41</td><td>GPIO12</td><td>3</td><td>131.62 ms</td><td>15.28 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-c75d113a-6e36-4747-bcb1-59de5bd07f51"><td>3/12/2026, 12:17:35</td><td>GPIO12</td><td>3</td><td>26.6 ms</td><td>88.09 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-f33a6858-5aa7-408f-bee7-e7179cf83c2b"><td>3/12/2026, 12:15:09</td><td>GPIO12</td><td>3</td><td>6.62 ms</td><td>348.31 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-4f462bc1-42af-47eb-8773-b1ff07c22b0d"><td>3/12/2026, 12:15:07</td><td>GPIO12</td><td>3</td><td>0.82 ms</td><td>2,699.06 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-9e8eaf8d-d31c-4b29-a5b7-bfb9303ccfb9"><td>3/12/2026, 12:14:31</td><td>GPIO12</td><td>3</td><td>4.99 ms</td><td>500.5 Hz</td><td>Pendiente</td></tr><tr title="GPIO17-661d1e73-fd79-483a-b3a7-0fc70fb1097b"><td>3/12/2026, 12:04:57</td><td>GPIO17</td><td>3</td><td>68.17 ms</td><td>30.91 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-f9d7e763-75a8-4357-b670-e389d46be650"><td>3/12/2026, 12:04:57</td><td>GPIO12</td><td>3</td><td>182.66 ms</td><td>11.02 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-b98c162b-3f87-4fbe-80be-a7e1f912e8cb"><td>3/12/2026, 12:04:53</td><td>GPIO12</td><td>3</td><td>335.22 ms</td><td>5.97 Hz</td><td>Pendiente</td></tr><tr title="GPIO17-68afcb78-fa64-41d1-a597-a7f58e75068f"><td>3/12/2026, 12:04:50</td><td>GPIO17</td><td>3</td><td>8.02 ms</td><td>291.72 Hz</td><td>Pendiente</td></tr><tr title="GPIO17-f661676b-473c-4ef7-99b8-4f3f5ce71645"><td>3/12/2026, 12:04:49</td><td>GPIO17</td><td>3</td><td>9.81 ms</td><td>221.98 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-97d4e7df-6d11-44e7-a6e8-1399a4c9f684"><td>3/12/2026, 12:04:49</td><td>GPIO12</td><td>3</td><td>9.81 ms</td><td>222.02 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-81f2a86d-5564-4df4-b3dc-540f1c534c72"><td>3/12/2026, 12:04:41</td><td>GPIO12</td><td>3</td><td>339.51 ms</td><td>5.89 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-744792ba-30b9-4284-938a-bf2b6c8ffb41"><td>3/12/2026, 12:04:39</td><td>GPIO12</td><td>3</td><td>98.16 ms</td><td>20.67 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-4a34daad-63f9-49c9-a857-0c39a7a60329"><td>3/12/2026, 12:04:38</td><td>GPIO12</td><td>3</td><td>111.1 ms</td><td>18.37 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-bae7db9e-c77f-4fc3-a631-317b94081d52"><td>3/12/2026, 12:04:34</td><td>GPIO12</td><td>3</td><td>3.79 ms</td><td>3,305.79 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-5d0db97a-bc10-4711-b074-00a98dd75f05"><td>3/12/2026, 12:03:49</td><td>GPIO12</td><td>3</td><td>253.54 ms</td><td>7.89 Hz</td><td>Pendiente</td></tr><tr title="GPIO17-a38d3ba4-8b30-4fa1-99ab-ff540e5bd9cf"><td>3/12/2026, 12:03:35</td><td>GPIO17</td><td>3</td><td>1.89 ms</td><td>1,231.53 Hz</td><td>Pendiente</td></tr><tr title="GPIO17-bb20b8a4-a728-41be-854f-c72fda176972"><td>3/12/2026, 12:03:30</td><td>GPIO17</td><td>3</td><td>11.41 ms</td><td>186.36 Hz</td><td>Pendiente</td></tr><tr title="GPIO17-fcc0bd5f-febe-4cce-9d96-4136de0b8e36"><td>3/12/2026, 12:03:21</td><td>GPIO17</td><td>3</td><td>36.7 ms</td><td>61.35 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-1d072679-b382-46fa-8bf5-43598dc489b8"><td>3/12/2026, 12:00:59</td><td>GPIO12</td><td>3</td><td>3.74 ms</td><td>704.97 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-2863eb29-477d-48c1-8c7a-49bd69a9d0be"><td>3/12/2026, 11:59:50</td><td>GPIO12</td><td>3</td><td>4.09 ms</td><td>600.96 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-bfdf5623-6833-4915-a2cc-6816a99bbacc"><td>3/12/2026, 11:59:41</td><td>GPIO12</td><td>3</td><td>1.93 ms</td><td>1,179.25 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-40c5b788-c8f8-4fe5-80f0-8d454b6f7081"><td>3/12/2026, 11:59:38</td><td>GPIO12</td><td>3</td><td>3.11 ms</td><td>706.46 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-5a803473-2033-481b-96d5-de9ce008a27a"><td>3/12/2026, 11:59:36</td><td>GPIO12</td><td>3</td><td>68.12 ms</td><td>29.56 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-8e6b6fb1-e5cb-4128-ad22-a8eacb40d13b"><td>3/12/2026, 11:59:34</td><td>GPIO12</td><td>3</td><td>106.07 ms</td><td>18.93 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-1a852fb6-4d92-4ac8-9729-0bf012184dd7"><td>3/12/2026, 11:59:33</td><td>GPIO12</td><td>3</td><td>2.54 ms</td><td>801.92 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-0b599abe-70d9-457f-a40b-a685a3229752"><td>3/12/2026, 11:59:25</td><td>GPIO12</td><td>3</td><td>19.53 ms</td><td>104.69 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-05f18a1b-2983-4133-b739-f3d1e1091606"><td>3/12/2026, 11:59:06</td><td>GPIO12</td><td>3</td><td>24.48 ms</td><td>83.38 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-c10b2e9d-0304-4bff-9876-49a262a13ab3"><td>3/12/2026, 11:58:53</td><td>GPIO12</td><td>3</td><td>6.54 ms</td><td>313.43 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-6749f1b4-44c6-4317-b2c0-67ea93668a3c"><td>3/12/2026, 11:58:35</td><td>GPIO12</td><td>3</td><td>25.79 ms</td><td>79.59 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-68a0f7a6-449f-416e-b7e8-4203f8d08829"><td>3/12/2026, 11:58:31</td><td>GPIO12</td><td>3</td><td>2.73 ms</td><td>1,033.06 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-d1a6855c-b7af-4284-8e36-8c4507d2f220"><td>3/12/2026, 11:58:23</td><td>GPIO12</td><td>3</td><td>8.66 ms</td><td>250.69 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-dea88010-6f6c-48ad-8744-b66c5b5ebb60"><td>3/12/2026, 11:58:12</td><td>GPIO12</td><td>3</td><td>151.66 ms</td><td>13.21 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-a00a8e01-026e-4ea2-8ae3-8471d30f12f4"><td>3/12/2026, 11:58:03</td><td>GPIO12</td><td>3</td><td>291.96 ms</td><td>6.86 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-39f09559-47bb-4979-8b7b-30c4f26e7dae"><td>3/12/2026, 11:58:00</td><td>GPIO12</td><td>3</td><td>403.79 ms</td><td>4.97 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-975a6de7-2de9-43c7-9758-f15897725d40"><td>3/12/2026, 11:57:22</td><td>GPIO12</td><td>3</td><td>1.83 ms</td><td>1,209.19 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-d99ecccb-9db6-427c-bf75-fb5226312ab8"><td>3/12/2026, 11:57:03</td><td>GPIO12</td><td>3</td><td>124.11 ms</td><td>16.13 Hz</td><td>Pendiente</td></tr><tr title="GPIO17-e8842fd7-288e-4b4a-a6b2-766ba1ea2f34"><td>3/12/2026, 11:03:51</td><td>GPIO17</td><td>3</td><td>123.85 ms</td><td>16.3 Hz</td><td>Pendiente</td></tr><tr title="GPIO12-86c80860-e8cd-40ee-bdf3-8c2d17e960e9"><td>3/12/2026, 10:59:37</td><td>GPIO12</td><td>3</td><td>184.69 ms</td><td>10.84 Hz</td><td>Pendiente</td></tr><tr title="GPIO17-a5c57e67-500e-4e28-bc6e-42b759ca8e33"><td>3/12/2026, 10:48:48</td><td>GPIO17</td><td>3</td><td>39.87 ms</td><td>50.58 Hz</td><td>Pendiente</td></tr><tr title="GPIO17-2fab7b56-2af3-46a9-b8a0-a8aa68e3edd1"><td>3/12/2026, 10:47:31</td><td>GPIO17</td><td>3</td><td>0.67 ms</td><td>3,205.13 Hz</td><td>Pendiente</td></tr><tr title="GPIO17-13505038-a2bb-4c6f-8364-0a8fe2c33fd3"><td>3/12/2026, 10:46:39</td><td>GPIO17</td><td>3</td><td>64.7 ms</td><td>32.1 Hz</td><td>Pendiente</td></tr><tr title="GPIO17-8f3b6faf-7c2a-4e84-acab-33168eddd6a8"><td>3/12/2026, 10:45:59</td><td>GPIO17</td><td>3</td><td>178.76 ms</td><td>11.23 Hz</td><td>Pendiente</td></tr><tr title="GPIO17-b04dad7d-a093-4197-ad5f-0ad202e3eefa"><td>3/12/2026, 10:45:48</td><td>GPIO17</td><td>3</td><td>22 ms</td><td>103.79 Hz</td><td>Pendiente</td></tr><tr title="GPIO17-8c7b0152-26f6-4fac-9e54-2300310c3e76"><td>3/12/2026, 10:45:34</td><td>GPIO17</td><td>3</td><td>270.67 ms</td><td>9.07 Hz</td><td>Pendiente</td></tr><tr title="GPIO17-d646dfd5-d5fd-4844-9bc7-51c0a9810f57"><td>3/12/2026, 10:45:11</td><td>GPIO17</td><td>3</td><td>1.93 ms</td><td>1,086.37 Hz</td><td>Pendiente</td></tr><tr title="GPIO17-f6ac6d44-b77f-4e75-af3d-54acbd11a5d4"><td>3/12/2026, 10:45:07</td><td>GPIO17</td><td>3</td><td>3.06 ms</td><td>698.81 Hz</td><td>Pendiente</td></tr><tr title="GPIO17-f7d6a332-77ed-4363-85ed-2bfd266e9751"><td>3/12/2026, 10:45:05</td><td>GPIO17</td><td>3</td><td>98.73 ms</td><td>20.44 Hz</td><td>Pendiente</td></tr><tr title="GPIO17-a1d949cc-658f-46b9-9412-dc29a299a9b9"><td>3/12/2026, 10:43:28</td><td>GPIO17</td><td>3</td><td>8.72 ms</td><td>236.52 Hz</td><td>Pendiente</td></tr></tbody></table></div>
+</section></main>
+<script>
+const api='http://127.0.0.1:5000/api/';
+const el=id=>document.getElementById(id);
+const time=value=>new Date(value).toLocaleString('es-PE',{timeZone:'America/Lima',hour12:false});
+const hz=value=>value.toLocaleString('es-PE',{maximumFractionDigits:2})+' Hz';
+const channel=a=>a.event_id.match(/^GPIO(?:12|17)(?=-)/)?.[0]||a.device_id;
+function element(tag,content,style){
+  const node=document.createElement(tag);
+  node.textContent=content;
+  if(style)node.className=style;
+  return node;
+}
+async function read(path){
+  const response=await fetch(api+path,{cache:'no-store',signal:AbortSignal.timeout(5000)});
+  if(!response.ok)throw Error(response.status);
+  return response.json();
+}
+let previous='';
+function renderAlerts(alerts){
+  alerts.sort((a,b)=>Date.parse(b.received_at)-Date.parse(a.received_at));
+  el('frequency').textContent=alerts.length?hz(alerts[0].frequency_hz):'—';
+  const recent=alerts.slice(0,6);
+  const max=Math.max(0,...recent.map(a=>a.frequency_hz));
+  el('chart').replaceChildren(...recent.map(a=>{
+    const row=element('div','','bar');
+    const track=element('div','','track');
+    const fill=element('div','','fill');
+    fill.style.width=(100*a.frequency_hz/max)+'%';
+    track.append(fill);
+    row.title=time(a.received_at);
+    row.append(element('span',channel(a)),track,element('span',hz(a.frequency_hz)));
+    return row;
+  }));
+  if(!alerts.length)el('chart').textContent='Aún no hay detecciones.';
+  el('history').replaceChildren(...alerts.map(a=>{
+    const row=document.createElement('tr');
+    row.title=a.event_id;
+    for(const value of [time(a.received_at),channel(a),a.interruptions,a.duration_ms+' ms',hz(a.frequency_hz),a.acknowledged?'Atendida':'Pendiente']){
+      row.append(element('td',value));
+    }
+    return row;
+  }));
+}
+async function refresh(){
+  try{
+    const [status,data]=await Promise.all([read('status?device_id=VIDTAL-NODO-01'),read('alerts?device_id=VIDTAL-NODO-01')]);
+    const online=status.device_status==='ONLINE';
+    el('status').className=online?'live':'';
+    el('status').textContent=online?'●  Raspberry en línea':'○  Raspberry desconectada';
+    el('detail').textContent='VIDTAL-NODO-01 · Último latido '+(status.last_heartbeat?time(status.last_heartbeat):'sin registrar');
+    el('total').textContent=status.total_detections;
+    el('pending').textContent=status.unacknowledged;
+    const signature=JSON.stringify(data.alerts);
+    if(signature!==previous){renderAlerts(data.alerts);previous=signature;}
+    el('error').hidden=true;
+  }catch{
+    el('status').className='';
+    el('status').textContent='Sin conexión al servidor';
+    el('error').hidden=false;
+    el('error').textContent='Los datos pueden estar desactualizados. Comprueba que el servidor de VidTal esté activo.';
+  }finally{setTimeout(refresh,2000);}
+}
+refresh();
+</script>
+
+</body></html>
