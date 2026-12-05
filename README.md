@@ -21,7 +21,7 @@
 Somos el **Equipo 14** del curso **Fundamentos de Diseño 2026-2**. Desarrollamos una solución tecnológica para apoyar el monitoreo oportuno de plagas en cultivos de uva de mesa.
 
 <p align="center">
-<img src="Recursos/Imágenes/fotogrupaln.png" width="760" alt="Fotografía del equipo"/>
+<img src="Recursos/Imágenes/GRUPOIMAGEN.jpeg" width="760" alt="Fotografía del equipo"/>
 <br/><em>Figura 1. Equipo XIV</em>
 </p>
 
