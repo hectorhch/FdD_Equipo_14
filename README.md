@@ -27,11 +27,11 @@ Somos el **Equipo 14** del curso **Fundamentos de Diseño 2026-2**. Desarrollamo
 
 | Fotografía | Integrante | Responsabilidad |
 |------------|------------| --------------- | 
-|<img src="Recursos/Imágenes/hector.png" width="60" alt="VIDTAL"/> | **Héctor Raúl Huarcaya Chipana** | Líder del equipo |
-| | **Fernando Matías Fernandez Gamonal** | Documentación |
-||  **Jordan Adrian Marquiño Nieva** | Diseño |
-||  **Leslye Tatiana Tadeo Arquinigo** | Investigación |
-||  **Carlos Antonio Hidalgo Castillo** | Programación y modelado |
+|<img src="Recursos/Imágenes/hector.png" width="100" alt="VIDTAL"/> | **Héctor Raúl Huarcaya Chipana** | Líder del equipo |
+| <img src="Recursos/Imágenes/fernandoo.png" width="100" alt="VIDTAL"/>| **Fernando Matías Fernandez Gamonal** | Documentación |
+|<img src="Recursos/Imágenes/jordan.png" width="100" alt="VIDTAL"/>|  **Jordan Adrian Marquiño Nieva** | Diseño |
+|<img src="Recursos/Imágenes/leslye.png" width="100" alt="VIDTAL"/>|  **Leslye Tatiana Tadeo Arquinigo** | Investigación |
+|<img src="Recursos/Imágenes/carlos.png" width="100" alt="VIDTAL"/>|  **Carlos Antonio Hidalgo Castillo** | Programación y modelado |
 
 ## 02 · El proyecto
 
