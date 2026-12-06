@@ -58,7 +58,7 @@ El repositorio está dividido en documentación académica, recursos visuales y 
 El proyecto se vincula con el **ODS 12: Producción y consumo responsables**, especialmente con la gestión sostenible y el uso eficiente de los recursos naturales (Meta 12.2). También guarda relación complementaria con la Meta 12.3, orientada a reducir pérdidas de alimentos.
 
 <p align="center">
-<img src="Recursos/Imágenes/ods12.png" width="180" alt="ODS 12"/>
+<img src="Recursos/Imágenes/ods12.png" width="300" alt="ODS 12"/>
 </p>
 
 ---
