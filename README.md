@@ -7,7 +7,7 @@
 
 # EQUIPO XIV · FUNDAMENTOS DE DISEÑO
 
-<img src="Recursos/Imágenes/logo.jpg" width="60"/>
+<img src="Recursos/Imágenes/logo.jpg" width="20"/>
 
 # VIDTAL
 **Sistema de detección y notificación de *Spodoptera frugiperda* en cultivos de uva de mesa**
